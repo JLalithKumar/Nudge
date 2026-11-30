@@ -158,65 +158,70 @@ function renderLogin() {
             <div class="brand-mark">${nudgeSvgIcon(18)}</div>
             <div>
               <div class="login-brand-name">Nudge</div>
-              <div class="login-brand-sub">Chat-Native Invoicing &amp; Chasing</div>
+              <div class="login-brand-sub">Chat-Native Invoicing &amp; Payment Chasing</div>
             </div>
           </div>
           <h1 class="login-hero-title">
-            Chase every
-            <span>unpaid invoice.</span>
+            Send once.
+            <span>Get paid on time.</span>
           </h1>
           <p class="login-hero-desc">
-            Tell Claude who owes you money. Nudge hosts the live invoice link, tracks client views, and sends scheduled reminders long after the chat ends.
+            Tell Claude who owes you money. Nudge hosts the live invoice link, notices when your client opens it, and sends polite-to-firm reminders until it's paid.
           </p>
         </div>
 
         <div class="login-orbit-stage">
-          <div class="orbit-pill orbit-p1"><span class="orbit-dot"></span> 01 &nbsp;Live Invoice Links</div>
-          <div class="orbit-pill orbit-p2"><span class="orbit-dot blue"></span> 02 &nbsp;View Tracking</div>
-          <div class="orbit-pill orbit-p3"><span class="orbit-dot amber"></span> 03 &nbsp;Day 3/7/14 Cron</div>
-          <div class="orbit-pill orbit-p4"><span class="orbit-dot green"></span> 04 &nbsp;Zero AI Keys</div>
+          <div class="orbit-pill orbit-p1"><span class="orbit-dot"></span> Chat → Invoice in 5s</div>
+          <div class="orbit-pill orbit-p2"><span class="orbit-dot blue"></span> Client View Alerts</div>
+          <div class="orbit-pill orbit-p3"><span class="orbit-dot amber"></span> Day 3 / 7 / 14 Cron</div>
+          <div class="orbit-pill orbit-p4"><span class="orbit-dot green"></span> Paid &amp; Settled</div>
 
-          <svg width="260" height="200" viewBox="0 0 260 200" fill="none" aria-hidden="true">
-            <ellipse cx="130" cy="100" rx="112" ry="44" transform="rotate(-14 130 100)" stroke="#c7d2fe" stroke-width="1.5"/>
-            <ellipse cx="130" cy="100" rx="112" ry="44" transform="rotate(14 130 100)" stroke="#c7d2fe" stroke-width="1.5"/>
-            <circle cx="48" cy="70" r="4.5" fill="#6366f1"/>
-            <circle cx="212" cy="84" r="4.5" fill="#4f46e5"/>
-            <circle cx="95" cy="144" r="4" fill="#10b981"/>
-            <rect x="92" y="52" width="76" height="96" rx="16" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
-            <rect x="100" y="60" width="60" height="80" rx="12" fill="url(#nudgeGrad)"/>
-            <defs>
-              <linearGradient id="nudgeGrad" x1="100" y1="60" x2="160" y2="140" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#4338ca"/>
-                <stop offset="100%" stop-color="#6366f1"/>
-              </linearGradient>
-            </defs>
-            <path d="M118 101l8 8 16-18" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
+          <div class="nudge-preview-card" aria-hidden="true">
+            <div class="nudge-preview-head">
+              <span class="nudge-preview-inv">INV-2026-001 · Acme Corp</span>
+              <span class="badge badge-viewed">Viewed 3×</span>
+            </div>
+            <div class="nudge-preview-amt">₹85,000.00</div>
+            <div class="nudge-timeline">
+              <div class="nudge-tl-row">
+                <span>Day 3 · Friendly nudge</span>
+                <span class="nudge-tl-tag nudge-tl-sent">✓ Sent</span>
+              </div>
+              <div class="nudge-tl-row">
+                <span>Day 7 · Firm follow-up</span>
+                <span class="nudge-tl-tag nudge-tl-sent">✓ Sent</span>
+              </div>
+              <div class="nudge-tl-row">
+                <span>Day 14 · Final notice</span>
+                <span class="nudge-tl-tag nudge-tl-next">Scheduled</span>
+              </div>
+            </div>
+          </div>
         </div>
 
         <div class="login-left-footer">
-          Nudge Invoicing · Streamable HTTP MCP + Resend
+          Built for Freelancers &amp; Agencies · Streamable HTTP MCP + Resend
         </div>
       </section>
 
       <section class="login-right-panel">
         <div class="login-form-wrap">
           <h2>Welcome back.</h2>
-          <p class="muted" style="margin:0;">Sign in to your Nudge workspace.</p>
+          <p class="muted" style="margin:0;">Sign in to manage invoices, reminders &amp; your MCP link.</p>
 
           <div class="login-seg">
             <button type="button" class="login-seg-btn active" data-action="fill-demo">Sign In</button>
-            <button type="button" class="login-seg-btn" data-action="fill-demo">Demo Account</button>
+            <button type="button" class="login-seg-btn" data-action="fill-demo">Fill Demo Login</button>
           </div>
 
           <form id="login-form">
             <div class="field mb-16">
-              <label>Work or Personal Email</label>
+              <label>Email</label>
               <div class="input-icon-wrap">
                 <span class="input-icon-left">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
                 </span>
-                <input type="email" id="login-email" value="demo@nudge.app" placeholder="demo@nudge.app" required />
+                <input type="email" id="login-email" value="demo@nudge.app" placeholder="you@studio.com" required />
               </div>
             </div>
 
@@ -237,11 +242,11 @@ function renderLogin() {
           </form>
 
           <div style="text-align:center;margin-top:16px;font-size:13px;color:var(--muted);">
-            Reviewer login: <code>demo@nudge.app</code> / <code>password</code>
+            Reviewer Demo: <code>demo@nudge.app</code> / <code>password</code>
           </div>
 
           <div class="login-security-note">
-            Zero AI keys inside · Token-authenticated MCP &amp; session cookies
+            No AI keys stored · Token-protected MCP endpoint &amp; Resend delivery
           </div>
         </div>
       </section>

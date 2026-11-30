@@ -389,11 +389,69 @@ tr:last-child td {
 
 .login-orbit-stage {
   position: relative;
-  height: 250px;
-  margin: 24px 0 16px;
+  height: 265px;
+  margin: 22px 0 14px;
   display: grid;
   place-items: center;
 }
+
+.nudge-preview-card {
+  width: 280px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 18px 40px rgba(67, 56, 202, 0.12);
+  position: relative;
+  z-index: 2;
+}
+
+.nudge-preview-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.nudge-preview-inv {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.nudge-preview-amt {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 12px;
+}
+
+.nudge-timeline {
+  display: grid;
+  gap: 7px;
+  border-top: 1px solid #f1f5f9;
+  padding-top: 10px;
+}
+
+.nudge-tl-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11.5px;
+  color: var(--text);
+}
+
+.nudge-tl-tag {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.nudge-tl-sent { background: #ecfdf5; color: #059669; }
+.nudge-tl-next { background: #eef2ff; color: #4f46e5; }
 
 .orbit-pill {
   position: absolute;
