@@ -649,6 +649,10 @@ root.addEventListener('input', (e) => {
     const field = target.dataset.itemField;
     state.editingInvoice.items[idx][field] =
       field === 'description' ? target.value : Number(target.value || 0);
+    if (field === 'quantity' || field === 'unit_price') {
+      const it = state.editingInvoice.items[idx];
+      it.amount = Number(it.quantity || 1) * Number(it.unit_price || 0);
+    }
     const total = state.editingInvoice.items.reduce(
       (s, it) => s + Number(it.quantity || 1) * Number(it.unit_price || 0),
       0

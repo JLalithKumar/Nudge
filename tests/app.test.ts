@@ -86,16 +86,20 @@ describe('Nudge end-to-end flow', () => {
     assert.equal(pubData.invoice.view_count, 1);
     assert.ok(pubData.invoice.viewed_at);
 
-    // 3. update_invoice
+    // 3. update_invoice (verify updating unit_price recomputes total even if stale amount=0 is present)
     const updateRes = await client.callTool({
       name: 'update_invoice',
       arguments: {
         id: created.id,
-        fields: { notes: 'Updated Net 15 with UPI details' },
+        fields: {
+          notes: 'Updated Net 15 with UPI details',
+          items: [{ description: 'April Design Sprint', quantity: 1, unit_price: 85000, amount: 0 }],
+        },
       },
     });
     const updated = JSON.parse((updateRes.content[0] as { text: string }).text);
     assert.equal(updated.id, created.id);
+    assert.equal(updated.total, 85000);
 
     // 4. set_reminder_schedule (day 3 should be due immediately since due_date is 5 days ago)
     const remRes = await client.callTool({

@@ -42,7 +42,12 @@ export function computeItemsAndTotal(
         : typeof item.amount === 'number'
           ? item.amount / quantity
           : 0;
-    const amount = typeof item.amount === 'number' ? item.amount : quantity * unit_price;
+    const amount =
+      typeof item.unit_price === 'number'
+        ? quantity * unit_price
+        : typeof item.amount === 'number'
+          ? item.amount
+          : 0;
     return {
       description: item.description.trim(),
       quantity,
