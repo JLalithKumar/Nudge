@@ -152,104 +152,70 @@ function renderTopbar() {
 function renderLogin() {
   return `
     <div class="login-shell">
-      <section class="login-left-panel">
-        <div class="login-left-top">
-          <div class="login-brand-row">
-            <div class="brand-mark">${nudgeSvgIcon(18)}</div>
-            <div>
-              <div class="login-brand-name">Nudge</div>
-              <div class="login-brand-sub">Chat-Native Invoicing &amp; Payment Chasing</div>
+      <div class="login-card-container">
+        <!-- Left Purple Hero Column -->
+        <section class="login-purple-col">
+          <div class="login-purple-top">
+            <div class="login-brand-badge">
+              ${nudgeSvgIcon(16)}
+              <span class="brand-name">Nudge</span>
             </div>
-          </div>
-          <h1 class="login-hero-title">
-            Send once.
-            <span>Get paid on time.</span>
-          </h1>
-          <p class="login-hero-desc">
-            Tell Claude who owes you money. Nudge hosts the live invoice link, notices when your client opens it, and sends polite-to-firm reminders until it's paid.
-          </p>
-        </div>
-
-        <div class="login-orbit-stage">
-          <div class="orbit-pill orbit-p1"><span class="orbit-dot"></span> Chat → Invoice in 5s</div>
-          <div class="orbit-pill orbit-p2"><span class="orbit-dot blue"></span> Client View Alerts</div>
-          <div class="orbit-pill orbit-p3"><span class="orbit-dot amber"></span> Day 3 / 7 / 14 Cron</div>
-          <div class="orbit-pill orbit-p4"><span class="orbit-dot green"></span> Paid &amp; Settled</div>
-
-          <div class="nudge-preview-card" aria-hidden="true">
-            <div class="nudge-preview-head">
-              <span class="nudge-preview-inv">INV-2026-001 · Acme Corp</span>
-              <span class="badge badge-viewed">Viewed 3×</span>
-            </div>
-            <div class="nudge-preview-amt">₹85,000.00</div>
-            <div class="nudge-timeline">
-              <div class="nudge-tl-row">
-                <span>Day 3 · Friendly nudge</span>
-                <span class="nudge-tl-tag nudge-tl-sent">✓ Sent</span>
-              </div>
-              <div class="nudge-tl-row">
-                <span>Day 7 · Firm follow-up</span>
-                <span class="nudge-tl-tag nudge-tl-sent">✓ Sent</span>
-              </div>
-              <div class="nudge-tl-row">
-                <span>Day 14 · Final notice</span>
-                <span class="nudge-tl-tag nudge-tl-next">Scheduled</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="login-left-footer">
-          Built for Freelancers &amp; Agencies · Streamable HTTP MCP + Resend
-        </div>
-      </section>
-
-      <section class="login-right-panel">
-        <div class="login-form-wrap">
-          <h2>Welcome back.</h2>
-          <p class="muted" style="margin:0;">Sign in to manage invoices, reminders &amp; your MCP link.</p>
-
-          <div class="login-seg">
-            <button type="button" class="login-seg-btn active" data-action="fill-demo">Sign In</button>
-            <button type="button" class="login-seg-btn" data-action="fill-demo">Fill Demo Login</button>
+            <h1 class="login-purple-title">
+              Invoice. Nudge.<br/>
+              <span>Get Paid.</span>
+            </h1>
+            <p class="login-purple-desc">
+              Tell Claude who owes you money. Nudge handles live links, client view alerts, and automated reminders until it's settled.
+            </p>
           </div>
 
-          <form id="login-form">
-            <div class="field mb-16">
-              <label>Email</label>
-              <div class="input-icon-wrap">
-                <span class="input-icon-left">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-                </span>
-                <input type="email" id="login-email" value="demo@nudge.app" placeholder="you@studio.com" required />
-              </div>
+          <div class="login-purple-center">
+            <div class="login-purple-art-frame">
+              <img src="/nudge-vibrant.png" alt="Nudge 3D Invoice with Paid status and launching rocket" />
             </div>
+          </div>
+        </section>
 
-            <div class="field mb-16">
-              <label>Password</label>
-              <div class="input-icon-wrap">
-                <span class="input-icon-left">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                </span>
-                <input type="password" id="login-password" value="password" placeholder="Enter your password" required />
-                <button type="button" class="input-icon-right" data-action="toggle-pw" aria-label="Show password">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
-                </button>
+        <!-- Right White Login Column -->
+        <section class="login-white-col">
+          <div class="login-white-inner">
+            <h2>Welcome back</h2>
+            <p class="login-subtext">Sign in to your Nudge dashboard</p>
+
+            <form id="login-form">
+              <div class="field">
+                <label>Work or Personal Email</label>
+                <div class="input-group">
+                  <span class="input-group-icon">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                  </span>
+                  <input type="email" id="login-email" placeholder="name@company.com" required />
+                </div>
               </div>
+
+              <div class="field">
+                <label>Password</label>
+                <div class="input-group">
+                  <span class="input-group-icon">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                  </span>
+                  <input type="password" id="login-password" placeholder="Enter your password" required />
+                  <button type="button" class="input-group-toggle" data-action="toggle-pw" aria-label="Toggle password visibility">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <button type="submit" class="btn login-submit-btn">Login to Account →</button>
+            </form>
+
+            <div class="login-demo-bar">
+              <span>Demo Account</span>
+              <button type="button" class="fill-demo-btn" data-action="fill-demo">Fill Demo Login</button>
             </div>
-
-            <button type="submit" class="btn btn-primary login-submit-btn">Sign in to Nudge →</button>
-          </form>
-
-          <div style="text-align:center;margin-top:16px;font-size:13px;color:var(--muted);">
-            Reviewer Demo: <code>demo@nudge.app</code> / <code>password</code>
           </div>
-
-          <div class="login-security-note">
-            No AI keys stored · Token-protected MCP endpoint &amp; Resend delivery
-          </div>
-        </div>
-      </section>
+        </section>
+      </div>
     </div>
   `;
 }
