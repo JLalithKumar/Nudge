@@ -233,8 +233,10 @@ export function createApp(options: {
   // Cron trigger (can be invoked by authenticated user in UI or external cron with x-cron-secret)
   app.post('/api/cron/run', async (req: AuthedRequest, res) => {
     const headerSecret = req.headers['x-cron-secret'];
+    const authHeader = req.headers.authorization;
+    const bearer = authHeader?.startsWith('Bearer ') ? authHeader.slice(7).trim() : undefined;
     const cookies = parseCookies(req.headers.cookie);
-    const sessionToken = cookies['nudge_session'];
+    const sessionToken = bearer || cookies['nudge_session'];
     const authedUser = sessionToken ? db.getUserBySession(sessionToken) : null;
 
     if (!authedUser && (!cronSecret || headerSecret !== cronSecret)) {

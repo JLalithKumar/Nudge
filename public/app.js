@@ -644,7 +644,17 @@ root.addEventListener('submit', async (e) => {
 
 root.addEventListener('input', (e) => {
   const target = e.target;
-  if (target.dataset.itemField && state.editingInvoice) {
+  if (state.editingInvoice && target.closest('#editor-form') && target.name) {
+    state.editingInvoice[target.name] = target.value;
+    if (target.name === 'currency') {
+      const total = state.editingInvoice.items.reduce(
+        (s, it) => s + Number(it.quantity || 1) * Number(it.unit_price || 0),
+        0
+      );
+      const totalEl = document.getElementById('editor-total');
+      if (totalEl) totalEl.textContent = money(total, state.editingInvoice.currency);
+    }
+  } else if (target.dataset.itemField && state.editingInvoice) {
     const idx = Number(target.dataset.idx);
     const field = target.dataset.itemField;
     state.editingInvoice.items[idx][field] =
@@ -718,7 +728,10 @@ root.addEventListener('click', async (e) => {
     }
   } else if (action === 'send-invoice') {
     try {
-      await api(`/api/invoices/${el.dataset.id}/send`, { method: 'POST' });
+      const res = await api(`/api/invoices/${el.dataset.id}/send`, { method: 'POST' });
+      if (state.view === 'editor' && state.editingInvoice && state.editingInvoice.id === el.dataset.id) {
+        state.editingInvoice = res.invoice;
+      }
       await loadDashboardData();
       showToast('Invoice email sent to client');
     } catch (err) {

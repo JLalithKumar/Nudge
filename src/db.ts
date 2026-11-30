@@ -621,6 +621,12 @@ export class NudgeDb {
         userId
       );
 
+    if (nextStatus === 'paid') {
+      this.db
+        .prepare(`UPDATE reminder_steps SET status = 'skipped' WHERE invoice_id = ? AND status = 'pending'`)
+        .run(invoiceId);
+    }
+
     return this.getInvoice(invoiceId, userId);
   }
 
