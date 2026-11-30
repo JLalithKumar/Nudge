@@ -152,70 +152,98 @@ function renderTopbar() {
 function renderLogin() {
   return `
     <div class="login-shell">
-      <div class="login-card-container">
-        <!-- Left Purple Hero Column -->
-        <section class="login-purple-col">
-          <div class="login-purple-top">
-            <div class="login-brand-badge">
-              ${nudgeSvgIcon(16)}
-              <span class="brand-name">Nudge</span>
-            </div>
-            <h1 class="login-purple-title">
-              Invoice. Nudge.<br/>
-              <span>Get Paid.</span>
-            </h1>
-            <p class="login-purple-desc">
-              Tell Claude who owes you money. Nudge handles live links, client view alerts, and automated reminders until it's settled.
-            </p>
-          </div>
-
-          <div class="login-purple-center">
-            <div class="login-purple-art-frame">
-              <img src="/nudge-vibrant.png" alt="Nudge 3D Invoice with Paid status and launching rocket" />
+      <section class="login-grid-panel">
+        <div class="login-left-top">
+          <div class="login-brand-row">
+            <div class="login-brand-mark">${nudgeSvgIcon(19)}</div>
+            <div>
+              <div class="login-brand-name">Nudge</div>
+              <div class="login-brand-sub">Chat-Native Invoicing &amp; Chasing</div>
             </div>
           </div>
-        </section>
 
-        <!-- Right White Login Column -->
-        <section class="login-white-col">
-          <div class="login-white-inner">
-            <h2>Welcome back</h2>
-            <p class="login-subtext">Sign in to your Nudge dashboard</p>
+          <h1 class="login-hero-title">
+            Invoice once.
+            <span>Get paid on time.</span>
+          </h1>
+          <p class="login-hero-desc">
+            Tell Claude who owes you money. Nudge hosts the live invoice link, detects client views, and sends automated reminders until it's paid.
+          </p>
+        </div>
 
-            <form id="login-form">
-              <div class="field">
-                <label>Work or Personal Email</label>
-                <div class="input-group">
-                  <span class="input-group-icon">
-                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-                  </span>
-                  <input type="email" id="login-email" placeholder="name@company.com" required />
-                </div>
+        <div class="login-orbit-stage">
+          <div class="orbit-pill orbit-p1">
+            <span class="orbit-dot"></span>
+            <span class="orbit-num">01</span>
+            <span>Chat → Invoice</span>
+          </div>
+          <div class="orbit-pill orbit-p2">
+            <span class="orbit-dot blue"></span>
+            <span class="orbit-num">02</span>
+            <span>Client View Alerts</span>
+          </div>
+          <div class="orbit-pill orbit-p3">
+            <span class="orbit-dot amber"></span>
+            <span class="orbit-num">03</span>
+            <span>Day 3 / 7 / 14 Nudges</span>
+          </div>
+          <div class="orbit-pill orbit-p4">
+            <span class="orbit-dot green"></span>
+            <span class="orbit-num">04</span>
+            <span>Paid &amp; Settled</span>
+          </div>
+
+          <img src="/nudge-hero.svg" alt="Nudge invoice, orbital rings, and rocket illustration" />
+        </div>
+
+        <div class="login-left-footer">
+          Nudge Invoicing · Streamable HTTP MCP + Resend · Zero AI keys
+        </div>
+      </section>
+
+      <section class="login-white-col">
+        <div class="login-white-inner">
+          <h2>Welcome back.</h2>
+          <p class="login-subtext">Sign in to your Nudge workspace.</p>
+
+          <div class="login-seg">
+            <button type="button" class="login-seg-btn active" data-action="clear-demo">Sign In</button>
+            <button type="button" class="login-seg-btn" data-action="fill-demo">Fill Demo Login</button>
+          </div>
+
+          <form id="login-form">
+            <div class="field">
+              <label>Work or Personal Email</label>
+              <div class="input-group">
+                <span class="input-group-icon">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                </span>
+                <input type="email" id="login-email" placeholder="you@company.com" required />
               </div>
-
-              <div class="field">
-                <label>Password</label>
-                <div class="input-group">
-                  <span class="input-group-icon">
-                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                  </span>
-                  <input type="password" id="login-password" placeholder="Enter your password" required />
-                  <button type="button" class="input-group-toggle" data-action="toggle-pw" aria-label="Toggle password visibility">
-                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
-                  </button>
-                </div>
-              </div>
-
-              <button type="submit" class="btn login-submit-btn">Login to Account →</button>
-            </form>
-
-            <div class="login-demo-bar">
-              <span>Demo Account</span>
-              <button type="button" class="fill-demo-btn" data-action="fill-demo">Fill Demo Login</button>
             </div>
+
+            <div class="field">
+              <label>Password</label>
+              <div class="input-group">
+                <span class="input-group-icon">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                </span>
+                <input type="password" id="login-password" placeholder="Enter your password" required />
+                <button type="button" class="input-group-toggle" data-action="toggle-pw" aria-label="Toggle password visibility">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <button type="submit" class="btn login-submit-btn">Sign in to Nudge →</button>
+          </form>
+
+          <div class="login-security-note">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span>Token-protected MCP endpoint · Session cookies · Zero AI keys</span>
           </div>
-        </section>
-      </div>
+        </div>
+      </section>
     </div>
   `;
 }
@@ -720,6 +748,15 @@ root.addEventListener('click', async (e) => {
     const pw = document.getElementById('login-password');
     if (em) em.value = 'demo@nudge.app';
     if (pw) pw.value = 'password';
+    document.querySelectorAll('.login-seg-btn').forEach((b) => b.classList.remove('active'));
+    el.classList.add('active');
+  } else if (action === 'clear-demo') {
+    const em = document.getElementById('login-email');
+    const pw = document.getElementById('login-password');
+    if (em) em.value = '';
+    if (pw) pw.value = '';
+    document.querySelectorAll('.login-seg-btn').forEach((b) => b.classList.remove('active'));
+    el.classList.add('active');
   } else if (action === 'new-invoice') {
     navigate('/invoices/new');
   } else if (action === 'edit-invoice') {

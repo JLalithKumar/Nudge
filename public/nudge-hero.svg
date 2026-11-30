@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 300" fill="none">
+  <defs>
+    <radialGradient id="centerGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#e0e7ff" stop-opacity="0.85"/>
+      <stop offset="65%" stop-color="#eef2ff" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#f8fafc" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cardSurface" x1="120" y1="62" x2="255" y2="238" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f1f5ff"/>
+    </linearGradient>
+    <linearGradient id="indigoDeep" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4f46e5"/>
+      <stop offset="100%" stop-color="#312e81"/>
+    </linearGradient>
+    <linearGradient id="rocketBody" x1="220" y1="36" x2="285" y2="115" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#3730a3"/>
+    </linearGradient>
+    <linearGradient id="rocketFlame" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#f97316"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#312e81" flood-opacity="0.16"/>
+    </filter>
+    <filter id="floatShadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#1e1b4b" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+
+  <!-- Subtle radial backdrop -->
+  <circle cx="190" cy="150" r="142" fill="url(#centerGlow)"/>
+
+  <!-- Fine concentric rings & tilted orbital ellipses (AgentShield-inspired) -->
+  <circle cx="190" cy="150" r="118" stroke="#cbd5e1" stroke-width="1" stroke-opacity="0.55"/>
+  <circle cx="190" cy="150" r="88" stroke="#c7d2fe" stroke-width="1" stroke-opacity="0.65"/>
+  <ellipse cx="190" cy="152" rx="144" ry="52" transform="rotate(-14 190 152)" stroke="#a5b4fc" stroke-width="1.35" stroke-opacity="0.7"/>
+  <ellipse cx="190" cy="152" rx="144" ry="52" transform="rotate(14 190 152)" stroke="#818cf8" stroke-width="1.35" stroke-opacity="0.55"/>
+
+  <!-- Orbital dots -->
+  <circle cx="60" cy="118" r="4.5" fill="#4f46e5"/>
+  <circle cx="322" cy="184" r="4.5" fill="#6366f1"/>
+  <circle cx="96" cy="208" r="3.5" fill="#10b981"/>
+  <circle cx="290" cy="108" r="3.5" fill="#3b82f6"/>
+
+  <!-- Main 3D Invoice Card -->
+  <g filter="url(#cardShadow)">
+    <rect x="122" y="64" width="136" height="172" rx="20" fill="url(#cardSurface)" stroke="#c7d2fe" stroke-width="2"/>
+    <!-- Brand N pill + Invoice title -->
+    <rect x="138" y="84" width="22" height="22" rx="6" fill="url(#indigoDeep)"/>
+    <text x="149" y="99" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="12" font-weight="800" fill="#ffffff">N</text>
+    <rect x="168" y="88" width="44" height="7" rx="3.5" fill="#cbd5e1"/>
+    <rect x="168" y="99" width="28" height="5" rx="2.5" fill="#e2e8f0"/>
+
+    <!-- Green Paid Pill -->
+    <rect x="196" y="114" width="76" height="26" rx="13" fill="#10b981" stroke="#ffffff" stroke-width="2"/>
+    <path d="M209 127l4 4 8-8" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="244" y="131" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#ffffff">Paid</text>
+
+    <!-- Line items -->
+    <rect x="138" y="124" width="48" height="8" rx="4" fill="#cbd5e1"/>
+    <rect x="138" y="148" width="102" height="8" rx="4" fill="#e2e8f0"/>
+    <rect x="138" y="164" width="84" height="8" rx="4" fill="#e2e8f0"/>
+
+    <!-- Pay Now CTA inside card -->
+    <rect x="138" y="188" width="104" height="30" rx="10" fill="url(#indigoDeep)"/>
+    <text x="190" y="207" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#ffffff">Pay Now →</text>
+  </g>
+
+  <!-- Launching Rocket (top-right, unclipped) -->
+  <g filter="url(#floatShadow)" transform="translate(230, 34) rotate(36 32 32)">
+    <path d="M26 50 C26 65, 32 75, 32 75 C32 75, 38 65, 38 50 Z" fill="url(#rocketFlame)"/>
+    <path d="M20 38 L11 51 L22 46 Z" fill="#312e81"/>
+    <path d="M44 38 L53 51 L42 46 Z" fill="#312e81"/>
+    <path d="M32 6 C44 18, 46 36, 42 50 L22 50 C18 36, 20 18, 32 6 Z" fill="url(#rocketBody)" stroke="#ffffff" stroke-width="2"/>
+    <circle cx="32" cy="27" r="5.5" fill="#e0e7ff" stroke="#ffffff" stroke-width="1.5"/>
+  </g>
+
+  <!-- Floating Bell Alert Badge (left) -->
+  <g filter="url(#floatShadow)">
+    <rect x="86" y="156" width="46" height="46" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <path d="M109 169a6.5 6.5 0 0 1 6.5 6.5c0 5.5 2.5 7.5 2.5 7.5h-18s2.5-2 2.5-7.5a6.5 6.5 0 0 1 6.5-6.5Z" fill="#4f46e5"/>
+    <path d="M106.5 186a2.5 2.5 0 0 0 5 0" stroke="#4f46e5" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="122" cy="167" r="4.5" fill="#ef4444" stroke="#ffffff" stroke-width="1.5"/>
+  </g>
+</svg>
