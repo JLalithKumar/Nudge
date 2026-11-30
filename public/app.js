@@ -117,12 +117,21 @@ async function loadDashboardData() {
   state.emails = emlRes.emails;
 }
 
+function nudgeSvgIcon(size = 20) {
+  return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+    <polyline points="14 2 14 8 20 8"/>
+    <path d="M9 15l2 2 4-4"/>
+  </svg>`;
+}
+
 function renderTopbar() {
+  const isNewInv = state.view === 'editor' && state.editingInvoice && !state.editingInvoice.id;
   return `
     <header class="topbar">
       <div class="topbar-inner">
         <div class="brand" data-action="go-home">
-          <div class="brand-mark">N</div>
+          <div class="brand-mark">${nudgeSvgIcon(18)}</div>
           <div>
             <div>Nudge</div>
             <div class="muted" style="font-size:11px;font-weight:500;">${esc(state.user.business_name)}</div>
@@ -130,9 +139,9 @@ function renderTopbar() {
         </div>
         <div class="nav-actions">
           <button class="btn" data-action="run-cron">Run Reminder Cron</button>
-          <button class="btn" data-action="toggle-outbox">Email Log (${state.emails.length})</button>
-          <button class="btn" data-action="open-settings">Settings</button>
-          <button class="btn btn-primary" data-action="new-invoice">+ New Invoice</button>
+          <button class="btn ${state.showEmailOutbox ? 'btn-nav-active' : ''}" data-action="toggle-outbox">Email Log (${state.emails.length})</button>
+          <button class="btn ${state.view === 'settings' ? 'btn-nav-active' : ''}" data-action="open-settings">Settings</button>
+          <button class="btn ${isNewInv ? 'btn-nav-active' : 'btn-primary'}" data-action="new-invoice">+ New Invoice</button>
           <button class="btn" data-action="logout">Sign Out</button>
         </div>
       </div>
@@ -143,28 +152,40 @@ function renderTopbar() {
 function renderLogin() {
   return `
     <div class="login-shell">
-      <div class="card login-card">
-        <div class="brand mb-16">
-          <div class="brand-mark">N</div>
-          <div>
-            <div>Nudge</div>
-            <div class="muted">Chat-native invoicing &amp; payment chasing</div>
+      <div class="login-split">
+        <div class="login-hero">
+          <div class="login-hero-badge">${nudgeSvgIcon(16)} Nudge · Chat-Native Invoicing</div>
+          <h1>Tell Claude who owes you money. Nudge chases until it's paid.</h1>
+          <p>Claude writes the line items and follow-up wording. Nudge hosts the live invoice link, tracks client views, and sends scheduled reminders long after the chat ends.</p>
+          <div class="hero-points">
+            <div class="hero-point"><span class="hero-dot">1</span> Live public invoice links with Pay Now &amp; view tracking</div>
+            <div class="hero-point"><span class="hero-dot">2</span> Automated day 3, day 7 &amp; day 14 reminder cron</div>
+            <div class="hero-point"><span class="hero-dot">3</span> Streamable HTTP MCP server for Claude (zero AI keys inside)</div>
           </div>
         </div>
-        <form id="login-form">
-          <div class="field mb-16">
-            <label>Email</label>
-            <input type="email" id="login-email" value="demo@nudge.app" required />
+        <div class="card login-card">
+          <div class="brand mb-16">
+            <div class="brand-mark">${nudgeSvgIcon(18)}</div>
+            <div>
+              <div>Sign in to Nudge</div>
+              <div class="muted">Access your dashboard &amp; MCP token</div>
+            </div>
           </div>
-          <div class="field mb-16">
-            <label>Password</label>
-            <input type="password" id="login-password" value="password" required />
+          <form id="login-form">
+            <div class="field mb-16">
+              <label>Email</label>
+              <input type="email" id="login-email" value="demo@nudge.app" required />
+            </div>
+            <div class="field mb-16">
+              <label>Password</label>
+              <input type="password" id="login-password" value="password" required />
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;padding:11px;">Sign In</button>
+          </form>
+          <div class="mt-16" style="padding:12px;background:var(--surface-2);border-radius:8px;font-size:12px;">
+            <strong>Reviewer Demo Login:</strong><br/>
+            Email: <code>demo@nudge.app</code> &nbsp;|&nbsp; Password: <code>password</code>
           </div>
-          <button type="submit" class="btn btn-primary" style="width:100%;padding:11px;">Sign In</button>
-        </form>
-        <div class="mt-16" style="padding:12px;background:var(--surface-2);border-radius:8px;font-size:12px;">
-          <strong>Reviewer Demo Login:</strong><br/>
-          Email: <code>demo@nudge.app</code> &nbsp;|&nbsp; Password: <code>password</code>
         </div>
       </div>
     </div>
@@ -245,7 +266,7 @@ function renderDashboard() {
                               <td>${esc(e.recipient_email)}</td>
                               <td>${esc(e.subject)}</td>
                               <td><span class="badge badge-sent">${esc(e.kind)}</span></td>
-                              <td>${esc(e.provider)}</td>
+                              <td><span class="badge ${e.provider === 'resend' ? 'badge-paid' : 'badge-draft'}">${esc(e.provider)}</span></td>
                               <td class="muted">${esc(new Date(e.sent_at).toLocaleString())}</td>
                             </tr>`
                           )
@@ -318,7 +339,8 @@ function renderDashboard() {
                                 <a class="btn btn-sm" href="${esc(publicUrl)}" target="_blank">Public Link</a>
                                 ${
                                   inv.status !== 'paid'
-                                    ? `<button class="btn btn-sm btn-success" data-action="mark-paid" data-id="${esc(inv.id)}">Mark Paid</button>`
+                                    ? `<button class="btn btn-sm" data-action="send-invoice" data-id="${esc(inv.id)}">Send</button>
+                                       <button class="btn btn-sm btn-success" data-action="mark-paid" data-id="${esc(inv.id)}">Mark Paid</button>`
                                     : ''
                                 }
                               </div>
@@ -657,6 +679,10 @@ root.addEventListener('click', async (e) => {
     render();
   } else if (action === 'toggle-outbox') {
     state.showEmailOutbox = !state.showEmailOutbox;
+    if (state.showEmailOutbox && state.view !== 'dashboard') {
+      state.view = 'dashboard';
+      history.pushState({}, '', '/');
+    }
     render();
   } else if (action === 'set-filter') {
     state.filter = el.dataset.filter;
