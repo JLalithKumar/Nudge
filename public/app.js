@@ -152,42 +152,99 @@ function renderTopbar() {
 function renderLogin() {
   return `
     <div class="login-shell">
-      <div class="login-split">
-        <div class="login-hero">
-          <div class="login-hero-badge">${nudgeSvgIcon(16)} Nudge · Chat-Native Invoicing</div>
-          <h1>Tell Claude who owes you money. Nudge chases until it's paid.</h1>
-          <p>Claude writes the line items and follow-up wording. Nudge hosts the live invoice link, tracks client views, and sends scheduled reminders long after the chat ends.</p>
-          <div class="hero-points">
-            <div class="hero-point"><span class="hero-dot">1</span> Live public invoice links with Pay Now &amp; view tracking</div>
-            <div class="hero-point"><span class="hero-dot">2</span> Automated day 3, day 7 &amp; day 14 reminder cron</div>
-            <div class="hero-point"><span class="hero-dot">3</span> Streamable HTTP MCP server for Claude (zero AI keys inside)</div>
-          </div>
-        </div>
-        <div class="card login-card">
-          <div class="brand mb-16">
+      <section class="login-left-panel">
+        <div class="login-left-top">
+          <div class="login-brand-row">
             <div class="brand-mark">${nudgeSvgIcon(18)}</div>
             <div>
-              <div>Sign in to Nudge</div>
-              <div class="muted">Access your dashboard &amp; MCP token</div>
+              <div class="login-brand-name">Nudge</div>
+              <div class="login-brand-sub">Chat-Native Invoicing &amp; Chasing</div>
             </div>
           </div>
+          <h1 class="login-hero-title">
+            Chase every
+            <span>unpaid invoice.</span>
+          </h1>
+          <p class="login-hero-desc">
+            Tell Claude who owes you money. Nudge hosts the live invoice link, tracks client views, and sends scheduled reminders long after the chat ends.
+          </p>
+        </div>
+
+        <div class="login-orbit-stage">
+          <div class="orbit-pill orbit-p1"><span class="orbit-dot"></span> 01 &nbsp;Live Invoice Links</div>
+          <div class="orbit-pill orbit-p2"><span class="orbit-dot blue"></span> 02 &nbsp;View Tracking</div>
+          <div class="orbit-pill orbit-p3"><span class="orbit-dot amber"></span> 03 &nbsp;Day 3/7/14 Cron</div>
+          <div class="orbit-pill orbit-p4"><span class="orbit-dot green"></span> 04 &nbsp;Zero AI Keys</div>
+
+          <svg width="260" height="200" viewBox="0 0 260 200" fill="none" aria-hidden="true">
+            <ellipse cx="130" cy="100" rx="112" ry="44" transform="rotate(-14 130 100)" stroke="#c7d2fe" stroke-width="1.5"/>
+            <ellipse cx="130" cy="100" rx="112" ry="44" transform="rotate(14 130 100)" stroke="#c7d2fe" stroke-width="1.5"/>
+            <circle cx="48" cy="70" r="4.5" fill="#6366f1"/>
+            <circle cx="212" cy="84" r="4.5" fill="#4f46e5"/>
+            <circle cx="95" cy="144" r="4" fill="#10b981"/>
+            <rect x="92" y="52" width="76" height="96" rx="16" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+            <rect x="100" y="60" width="60" height="80" rx="12" fill="url(#nudgeGrad)"/>
+            <defs>
+              <linearGradient id="nudgeGrad" x1="100" y1="60" x2="160" y2="140" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#4338ca"/>
+                <stop offset="100%" stop-color="#6366f1"/>
+              </linearGradient>
+            </defs>
+            <path d="M118 101l8 8 16-18" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <div class="login-left-footer">
+          Nudge Invoicing · Streamable HTTP MCP + Resend
+        </div>
+      </section>
+
+      <section class="login-right-panel">
+        <div class="login-form-wrap">
+          <h2>Welcome back.</h2>
+          <p class="muted" style="margin:0;">Sign in to your Nudge workspace.</p>
+
+          <div class="login-seg">
+            <button type="button" class="login-seg-btn active" data-action="fill-demo">Sign In</button>
+            <button type="button" class="login-seg-btn" data-action="fill-demo">Demo Account</button>
+          </div>
+
           <form id="login-form">
             <div class="field mb-16">
-              <label>Email</label>
-              <input type="email" id="login-email" value="demo@nudge.app" required />
+              <label>Work or Personal Email</label>
+              <div class="input-icon-wrap">
+                <span class="input-icon-left">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                </span>
+                <input type="email" id="login-email" value="demo@nudge.app" placeholder="demo@nudge.app" required />
+              </div>
             </div>
+
             <div class="field mb-16">
               <label>Password</label>
-              <input type="password" id="login-password" value="password" required />
+              <div class="input-icon-wrap">
+                <span class="input-icon-left">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                </span>
+                <input type="password" id="login-password" value="password" placeholder="Enter your password" required />
+                <button type="button" class="input-icon-right" data-action="toggle-pw" aria-label="Show password">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
             </div>
-            <button type="submit" class="btn btn-primary" style="width:100%;padding:11px;">Sign In</button>
+
+            <button type="submit" class="btn btn-primary login-submit-btn">Sign in to Nudge →</button>
           </form>
-          <div class="mt-16" style="padding:12px;background:var(--surface-2);border-radius:8px;font-size:12px;">
-            <strong>Reviewer Demo Login:</strong><br/>
-            Email: <code>demo@nudge.app</code> &nbsp;|&nbsp; Password: <code>password</code>
+
+          <div style="text-align:center;margin-top:16px;font-size:13px;color:var(--muted);">
+            Reviewer login: <code>demo@nudge.app</code> / <code>password</code>
+          </div>
+
+          <div class="login-security-note">
+            Zero AI keys inside · Token-authenticated MCP &amp; session cookies
           </div>
         </div>
-      </div>
+      </section>
     </div>
   `;
 }
@@ -684,6 +741,14 @@ root.addEventListener('click', async (e) => {
 
   if (action === 'go-home') {
     navigate('/');
+  } else if (action === 'toggle-pw') {
+    const pw = document.getElementById('login-password');
+    if (pw) pw.type = pw.type === 'password' ? 'text' : 'password';
+  } else if (action === 'fill-demo') {
+    const em = document.getElementById('login-email');
+    const pw = document.getElementById('login-password');
+    if (em) em.value = 'demo@nudge.app';
+    if (pw) pw.value = 'password';
   } else if (action === 'new-invoice') {
     navigate('/invoices/new');
   } else if (action === 'edit-invoice') {
