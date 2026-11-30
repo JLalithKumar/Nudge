@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invoice — Nudge</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .pub-wrap {
+      max-width: 720px;
+      margin: 32px auto;
+      padding: 0 16px 48px;
+    }
+    .pub-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .pub-total-box {
+      background: var(--surface-2);
+      border-radius: 10px;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 20px 0;
+    }
+    .pay-btn {
+      background: #111827;
+      color: #fff;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .pay-btn:hover {
+      background: #1f2937;
+    }
+    .paid-banner {
+      background: var(--success-soft);
+      border: 1px solid #a7f3d0;
+      color: var(--success);
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="pub-wrap" id="pub-root">
+    <div class="card">Loading invoice...</div>
+  </div>
+
+  <script type="module">
+    const pubRoot = document.getElementById('pub-root');
+    const invoiceId = window.location.pathname.split('/').filter(Boolean).pop();
+
+    function esc(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function money(amount, currency = 'USD') {
+      try {
+        return new Intl.NumberFormat('en-US', {
+          style: 'currency',
+          currency: currency.toUpperCase(),
+          maximumFractionDigits: 2,
+        }).format(amount || 0);
+      } catch {
+        return `${currency} ${Number(amount || 0).toFixed(2)}`;
+      }
+    }
+
+    async function load() {
+      try {
+        const res = await fetch(`/api/public/invoices/${encodeURIComponent(invoiceId)}`);
+        if (!res.ok) throw new Error('Invoice not found');
+        const { invoice, business } = await res.json();
+
+        const isPaid = invoice.status === 'paid';
+        const payLink = invoice.payment_link;
+
+        pubRoot.innerHTML = `
+          <div class="card">
+            ${
+              isPaid
+                ? `<div class="paid-banner">✓ Paid${invoice.paid_at ? ` on ${esc(new Date(invoice.paid_at).toLocaleDateString())}` : ''}. Thank you!</div>`
+                : ''
+            }
+            <div class="pub-header">
+              <div>
+                <div class="muted" style="font-weight:700;text-transform:uppercase;letter-spacing:0.05em;">${esc(business.name)}</div>
+                <h1 style="margin:4px 0 6px;font-size:24px;">Invoice ${esc(invoice.invoice_number)}</h1>
+                <div class="muted">Billed to <strong>${esc(invoice.client_name)}</strong> (${esc(invoice.client_email)})</div>
+              </div>
+              <div style="text-align:right;">
+                <span class="badge badge-${esc(invoice.status)}">${esc(invoice.status)}</span>
+                <div class="muted mt-16" style="margin-top:8px;">Due ${esc(invoice.due_date)}</div>
+              </div>
+            </div>
+
+            <div class="pub-total-box">
+              <div>
+                <div class="muted" style="font-size:12px;font-weight:600;text-transform:uppercase;">Amount Due</div>
+                <div style="font-size:28px;font-weight:800;">${esc(money(invoice.total, invoice.currency))}</div>
+              </div>
+              ${
+                !isPaid
+                  ? payLink
+                    ? `<a href="${esc(payLink)}" target="_blank" rel="noopener noreferrer" class="pay-btn">Pay Now ↗</a>`
+                    : `<button class="pay-btn" onclick="document.getElementById('pay-details').scrollIntoView({behavior:'smooth'})">Pay Now</button>`
+                  : ''
+              }
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Description</th>
+                    <th style="text-align:right;">Qty</th>
+                    <th style="text-align:right;">Rate</th>
+                    <th style="text-align:right;">Amount</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${invoice.items
+                    .map(
+                      (item) => `
+                        <tr>
+                          <td>${esc(item.description)}</td>
+                          <td style="text-align:right;">${esc(item.quantity)}</td>
+                          <td style="text-align:right;">${esc(money(item.unit_price, invoice.currency))}</td>
+                          <td style="text-align:right;"><strong>${esc(money(item.amount, invoice.currency))}</strong></td>
+                        </tr>
+                      `
+                    )
+                    .join('')}
+                </tbody>
+              </table>
+            </div>
+
+            ${
+              invoice.notes
+                ? `<div class="mt-20" style="padding-top:16px;border-top:1px solid var(--border);">
+                    <div class="stat-label">Notes</div>
+                    <p style="margin:6px 0 0;font-size:14px;">${esc(invoice.notes)}</p>
+                  </div>`
+                : ''
+            }
+
+            ${
+              invoice.payment_instructions
+                ? `<div id="pay-details" class="mt-20" style="padding:14px 16px;background:var(--surface-2);border-radius:10px;">
+                    <div class="stat-label">UPI / Bank Transfer Details</div>
+                    <div style="margin-top:6px;font-size:14px;font-family:ui-monospace,Menlo,monospace;">${esc(invoice.payment_instructions)}</div>
+                  </div>`
+                : ''
+            }
+
+            <div class="mt-20 row-between muted" style="font-size:12px;padding-top:14px;border-top:1px solid var(--border);">
+              <span>Viewed ${esc(invoice.view_count)} time(s)</span>
+              <span>Powered by Nudge</span>
+            </div>
+          </div>
+        `;
+      } catch (err) {
+        pubRoot.innerHTML = `<div class="card"><h2>Invoice not found</h2><p class="muted">${esc(err.message)}</p></div>`;
+      }
+    }
+
+    load();
+  </script>
+</body>
+</html>
